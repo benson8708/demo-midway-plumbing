@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midway Plumbing | Abilene, TX</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #1a3a5c;
+    --primary-dark: #102540;
+    --secondary: #c8a951;
+    --white: #ffffff;
+    --gray-light: #f4f7fa;
+    --gray: #666666;
+    --dark: #1a1a1a;
+  }
+  body { font-family: 'Open Sans', sans-serif; color: var(--dark); }
+  h1, h2, h3 { font-family: 'Merriweather', serif; }
+  nav {
+    background: var(--primary);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo { color: var(--white); font-family: 'Merriweather', serif; font-size: 1.1rem; font-weight: 700; }
+  .nav-phone { color: var(--secondary); font-weight: 700; font-size: 1rem; text-decoration: none; }
+  .hero {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 70%);
+    color: var(--white);
+    text-align: center;
+    padding: 80px 24px 90px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--secondary);
+    color: var(--primary);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.25;
+    max-width: 820px;
+    margin: 0 auto 20px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .hero p {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    max-width: 600px;
+    margin: 0 auto 36px;
+    opacity: 0.9;
+    line-height: 1.6;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--secondary);
+    color: var(--primary-dark);
+    padding: 18px 44px;
+    border-radius: 4px;
+    font-family: 'Merriweather', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .trust-bar {
+    background: var(--primary-dark);
+    color: var(--white);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    padding: 18px 32px;
+    text-align: center;
+    font-size: 0.95rem;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .trust-item:last-child { border-right: none; }
+  .trust-item strong { display: block; font-size: 1.4rem; color: var(--secondary); }
+  section { padding: 72px 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label { text-align: center; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--primary); margin-bottom: 12px; }
+  .section-title { text-align: center; font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 16px; color: var(--dark); }
+  .section-sub { text-align: center; color: var(--gray); font-size: 1.05rem; max-width: 600px; margin: 0 auto 52px; line-height: 1.7; }
+  .services { background: var(--gray-light); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+  .service-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    border-top: 4px solid var(--primary);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
+  .service-icon { font-size: 2.4rem; margin-bottom: 14px; }
+  .service-card h3 { font-size: 1.05rem; color: var(--dark); margin-bottom: 8px; }
+  .service-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.5; }
+  .reviews-banner {
+    background: var(--secondary);
+    color: var(--primary-dark);
+    text-align: center;
+    padding: 36px 24px;
+  }
+  .reviews-banner h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 10px; }
+  .stars { font-size: 2rem; letter-spacing: 4px; margin-bottom: 8px; }
+  .usps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+  .usp-item { text-align: center; padding: 32px 20px; border-radius: 8px; background: var(--gray-light); }
+  .usp-icon { font-size: 2.8rem; margin-bottom: 14px; }
+  .usp-item h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--primary); }
+  .usp-item p { font-size: 0.92rem; color: var(--gray); line-height: 1.6; }
+  .contact { background: var(--primary); color: var(--white); }
+  .contact .section-title { color: var(--white); }
+  .contact .section-sub { color: rgba(255,255,255,0.85); }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contact-phone { font-size: clamp(1.8rem, 4vw, 2.6rem); font-family: 'Merriweather', serif; font-weight: 900; color: var(--secondary); text-decoration: none; display: block; margin: 16px 0 24px; }
+  .contact-info p { font-size: 1rem; line-height: 1.8; opacity: 0.9; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .contact-form input, .contact-form textarea {
+    padding: 14px 18px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: 'Open Sans', sans-serif;
+    background: rgba(255,255,255,0.12);
+    color: var(--white);
+    outline: none;
+  }
+  .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(255,255,255,0.6); }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: var(--secondary); }
+  .contact-form textarea { height: 130px; resize: vertical; }
+  .btn-submit { background: var(--secondary); color: var(--primary-dark); border: none; padding: 16px 36px; border-radius: 4px; font-family: 'Merriweather', serif; font-weight: 700; font-size: 1rem; cursor: pointer; transition: transform 0.2s; }
+  .btn-submit:hover { transform: translateY(-2px); }
+  footer { background: var(--primary-dark); color: rgba(255,255,255,0.6); text-align: center; padding: 32px 24px; font-size: 0.9rem; }
+  footer strong { color: var(--white); }
+  @media (max-width: 700px) {
+    .contact-layout { grid-template-columns: 1fr; gap: 36px; }
+    .trust-item { padding: 14px 18px; font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Midway Plumbing</div>
+  <a href="tel:3256984399" class="nav-phone">&#128222; (325) 698-4399</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">&#11088; 4.9 Stars | 2,276 Reviews</div>
+  <h1>Abilene Trusts Midway.<br>40 Years. 4.9 Stars.<br>Done Right.</h1>
+  <p>For four decades, Midway Plumbing has been Abilene's go-to for every plumbing need. Trusted by thousands, rated by thousands more.</p>
+  <a href="#contact" class="btn-primary">Schedule Service Today</a>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-item"><strong>40</strong>Years Serving Abilene</div>
+  <div class="trust-item"><strong>4.9 &#11088;</strong>Average Rating</div>
+  <div class="trust-item"><strong>2,276</strong>Verified Reviews</div>
+  <div class="trust-item"><strong>Local</strong>Abilene Institution</div>
+</div>
+
+<section class="services">
+  <div class="container">
+    <div class="section-label">Our Services</div>
+    <h2 class="section-title">Full-Service Plumbing Solutions</h2>
+    <p class="section-sub">Whatever your plumbing issue, Midway has the expertise, equipment, and experience to fix it right the first time.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">&#128296;</div>
+        <h3>Plumbing Repairs</h3>
+        <p>Leaks, burst pipes, fixtures. Fast, accurate repairs that last.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#128268;</div>
+        <h3>Installations</h3>
+        <p>New fixtures, pipes, appliances installed right from day one.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#128167;</div>
+        <h3>Water Heaters</h3>
+        <p>Repair, replacement, and installation of all water heater types.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#128680;</div>
+        <h3>Emergency Service</h3>
+        <p>Plumbing emergencies don't wait. Neither do we. Call us anytime.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#129529;</div>
+        <h3>Drain Cleaning</h3>
+        <p>Clogged or slow drains cleared fast with professional equipment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="reviews-banner">
+  <div class="stars">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+  <h2>4.9 Stars from 2,276 Abilene Customers</h2>
+  <p style="font-size:1.1rem;font-weight:600">"Midway Plumbing has been our family's plumber for 20 years. Nobody else comes close." &mdash; Abilene Homeowner</p>
+</div>
+
+<section>
+  <div class="container">
+    <div class="section-label">Why Midway</div>
+    <h2 class="section-title">Abilene's Most Trusted Plumber</h2>
+    <p class="section-sub">Four decades of serving West Texas families and businesses. We're not just a plumbing company, we're part of the community.</p>
+    <div class="usps-grid">
+      <div class="usp-item">
+        <div class="usp-icon">&#128197;</div>
+        <h3>40 Years in Business</h3>
+        <p>Since the 1980s, Midway has been the name Abilene calls first for plumbing. That kind of trust is earned, not bought.</p>
+      </div>
+      <div class="usp-item">
+        <div class="usp-icon">&#11088;</div>
+        <h3>4.9 Star Rating</h3>
+        <p>Across 2,276 verified reviews. Consistent excellence over four decades and thousands of jobs.</p>
+      </div>
+      <div class="usp-item">
+        <div class="usp-icon">&#127968;</div>
+        <h3>Local Institution</h3>
+        <p>We live here, work here, and invest in this community. When you call Midway, you get a neighbor, not a stranger.</p>
+      </div>
+      <div class="usp-item">
+        <div class="usp-icon">&#128293;</div>
+        <h3>Emergency Available</h3>
+        <p>Plumbing disasters happen at the worst times. Midway is ready to respond when you need help most.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-label" style="color:var(--secondary)">Get In Touch</div>
+    <h2 class="section-title">Schedule Service Today</h2>
+    <p class="section-sub">Call us or fill out the form. We'll get back to you fast.</p>
+    <div class="contact-layout">
+      <div class="contact-info">
+        <p>Call us directly:</p>
+        <a href="tel:3256984399" class="contact-phone">(325) 698-4399</a>
+        <p>&#128205; Serving Abilene, TX and surrounding areas<br>
+        &#8987; Monday-Saturday: 7am-6pm<br>
+        &#128680; Emergency Service Available<br>
+        &#11088; 4.9 Stars | 2,276 Reviews</p>
+      </div>
+      <form class="contact-form">
+        <input type="text" placeholder="Your Name" />
+        <input type="tel" placeholder="Your Phone Number" />
+        <input type="email" placeholder="Your Email" />
+        <textarea placeholder="Describe your plumbing issue..."></textarea>
+        <button type="submit" class="btn-submit">Schedule Service</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Midway Plumbing</strong> | Abilene, TX | (325) 698-4399<br>
+  <span style="font-size:0.8rem;opacity:0.6">2024 Midway Plumbing. All rights reserved. Serving Abilene for 40 years.</span>
+</footer>
+
+</body>
+</html>
